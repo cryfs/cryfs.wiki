@@ -56,6 +56,6 @@ When a function returns a handle to you (e.g. _cryfs_create_init_, you have owne
 When you pass it into another library function (e.g. _cryfs_create_), you loose ownership of this handle. You always loose it, no matter whether the function call succeeds or fails.
 In case you're left with a handle you don't use (say you call _cryfs_create_init_, but don't want to call _cryfs_mount_ later, because your application wants to create a new file system without mounting it), you can call one of the following functions:
 
-    bool cryfs_create_free(cryfs_create_handle *handle);
-    bool cryfs_load_free(cryfs_load_handle *handle);
-    bool cryfs_mount_free(cryfs_mount_handle *handle);
+    void cryfs_create_free(cryfs_create_handle *handle);
+    void cryfs_load_free(cryfs_load_handle *handle);
+    void cryfs_mount_free(cryfs_mount_handle *handle);
