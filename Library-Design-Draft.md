@@ -9,8 +9,9 @@ The kind of error can then be seen using the following two functions:
 
 ### Load file system (this doesn't mount yet):
 
-    cryfs_load_handle *cryfs_load_init(const char *basedir);
+    cryfs_load_handle *cryfs_load_init();
 
+    bool cryfs_load_set_basedir(cryfs_load_handle *handle, const char *basedir);
     bool cryfs_load_set_password(cryfs_load_handle *handle, const char *password, size_t password);
     bool cryfs_load_set_externalconfig(cryfs_load_handle *handle, const char *configfile);
 
@@ -20,9 +21,10 @@ The kind of error can then be seen using the following two functions:
 ### Create new file system (also doesn't mount yet):
 
     // Create a file system
-    cryfs_create_handle *cryfs_create_init(const char *basedir);
+    cryfs_create_handle *cryfs_create_init();
 
     // Set options
+    bool cryfs_create_set_basedir(cryfs_create_handle *handle, const char *basedir);
     bool cryfs_create_set_password(cryfs_create_handle *handle, const char *password, size_t password_len);
     bool cryfs_create_set_externalconfig(cryfs_create_handle *handle, const char *configfile);
     bool cryfs_create_set_ciphername(cryfs_create_handle *handle, const char *ciphername);
