@@ -8,7 +8,7 @@ All functions return an instance of cryfs_status, which represents success or an
     cryfs_status cryfs_load_init(cryfs_load_context **);
 
     cryfs_status cryfs_load_set_basedir(cryfs_load_context *context, const char *basedir);
-    cryfs_status cryfs_load_set_password(cryfs_load_context *context, const char *password, size_t password);
+    cryfs_status cryfs_load_set_password(cryfs_load_context *context, const char *password, size_t password_length);
     cryfs_status cryfs_load_set_externalconfig(cryfs_load_context *context, const char *configfile);
 
     // Load it. This also initializes the mount handle you pass it. You don't have ownership of the mount_handle and don't have to free it.
