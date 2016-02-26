@@ -7,9 +7,9 @@ All functions return an instance of cryfs_status, which represents success or an
 
     cryfs_status cryfs_load_init(cryfs_load_context **);
 
-    cryfs_status cryfs_load_set_basedir(cryfs_load_context *context, const char *basedir);
+    cryfs_status cryfs_load_set_basedir(cryfs_load_context *context, const char *basedir, size_t basedir_length);
     cryfs_status cryfs_load_set_password(cryfs_load_context *context, const char *password, size_t password_length);
-    cryfs_status cryfs_load_set_externalconfig(cryfs_load_context *context, const char *configfile);
+    cryfs_status cryfs_load_set_externalconfig(cryfs_load_context *context, const char *configfile, size_t configfile_length);
 
     // Load it. This also initializes the mount handle you pass it. You don't have ownership of the mount_handle and don't have to free it.
     cryfs_status cryfs_load(cryfs_load_context *context, cryfs_mount_handle **handle);
@@ -24,10 +24,10 @@ All functions return an instance of cryfs_status, which represents success or an
     cryfs_status *cryfs_create_init(cryfs_create_context **);
 
     // Set options
-    cryfs_status cryfs_create_set_basedir(cryfs_create_context *context, const char *basedir);
+    cryfs_status cryfs_create_set_basedir(cryfs_create_context *context, const char *basedir, size_t basedir_length);
     cryfs_status cryfs_create_set_password(cryfs_create_context *context, const char *password, size_t password_len);
-    cryfs_status cryfs_create_set_externalconfig(cryfs_create_context *context, const char *configfile);
-    cryfs_status cryfs_create_set_ciphername(cryfs_create_context *context, const char *ciphername);
+    cryfs_status cryfs_create_set_externalconfig(cryfs_create_context *context, const char *configfile, size_t configfile_length);
+    cryfs_status cryfs_create_set_ciphername(cryfs_create_context *context, const char *ciphername, size_t ciphername_length);
     ... (to be extended in future versions)
 
     // Create it. This also initializes the mount handle you pass it. You don't have ownership of the mount_handle and don't have to free it.
@@ -45,16 +45,16 @@ All functions return an instance of cryfs_status, which represents success or an
     ... (add more functions returning information about the file system)
 
     // Set mount options
-    cryfs_status cryfs_mount_set_logfile(cryfs_mount_handle *handle, const char *logfile);
+    cryfs_status cryfs_mount_set_logfile(cryfs_mount_handle *handle, const char *logfile, size_t logfile_length);
     cryfs_status cryfs_mount_set_unmount_idle(cryfs_mount_handle *handle, uint32_t unmount_idle_sec);
     ... (to be extended in future versions)
 
     // Mount it
-    cryfs_status cryfs_mount(cryfs_mount_handle *handle, const char *mountdir);
+    cryfs_status cryfs_mount(cryfs_mount_handle *handle, const char *mountdir, size_t mountdir_length);
 
 ### Unmounting:
 
-    cryfs_status cryfs_unmount(const char *mountdir);
+    cryfs_status cryfs_unmount(const char *mountdir, size_t mountdir_length);
 
 ### Use case: Mounting a file system
 
@@ -62,9 +62,9 @@ All functions return an instance of cryfs_status, which represents success or an
     cryfs_status status;
     status = cryfs_load_init(&ctx);
     if (status != cryfs_success) {...}
-    status = cryfs_load_set_basedir(ctx, "/my/basedir");
+    status = cryfs_load_set_basedir(ctx, basedir, strlen(basedir));
     if (status != cryfs_success) {...}
-    status = cryfs_load_set_password(ctx, "mypassword");
+    status = cryfs_load_set_password(ctx, password, strlen(password));
     if (status != cryfs_success) {...}
     ... (set other things)
 
@@ -84,11 +84,11 @@ All functions return an instance of cryfs_status, which represents success or an
     cryfs_status status;
     status = cryfs_create_init(&ctx);
     if (status != cryfs_success) {...}
-    status = cryfs_create_set_basedir(ctx, "/my/basedir");
+    status = cryfs_create_set_basedir(ctx, basedir, strlen(basedir));
     if (status != cryfs_success) {...}
-    status = cryfs_create_set_password(ctx, "mypassword");
+    status = cryfs_create_set_password(ctx, password, strlen(password));
     if (status != cryfs_success) {...}
-    status = cryfs_create_set_cipher(ctx, "aes-256-gcm");
+    status = cryfs_create_set_cipher(ctx, cipher, strlen(cipher));
     if (status != cryfs_success) {...}
     ... (set other things)
 
