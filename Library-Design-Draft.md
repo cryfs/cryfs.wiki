@@ -12,7 +12,7 @@ All functions return an instance of cryfs_status, which represents success or an
     cryfs_status cryfs_load_set_externalconfig(cryfs_load_context *context, const char *configfile);
 
     // Load it. This also initializes the mount handle you pass it. You don't have ownership of the mount_handle and don't have to free it.
-    cryfs_status cryfs_load(cryfs_load_handle *context, cryfs_mount_handle **handle);
+    cryfs_status cryfs_load(cryfs_load_context *context, cryfs_mount_handle **handle);
 
     // Use the mount_handle ...
     // ... and in the end, free the context
@@ -39,7 +39,7 @@ All functions return an instance of cryfs_status, which represents success or an
 ### Mount a loaded/created file system:
 
     // This can be used to check that the cipher is the one you expect
-    cryfs_status cryfs_mount_get_ciphername(cryfs_mount_handle *handle, char **output, size_t max_output_size);
+    cryfs_status cryfs_mount_get_ciphername(cryfs_mount_handle *handle, char *output, size_t max_output_size);
     ... (add more functions returning information about the file system)
 
     // Set mount options
