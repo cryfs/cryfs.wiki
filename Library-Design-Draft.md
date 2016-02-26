@@ -38,7 +38,9 @@ All functions return an instance of cryfs_status, which represents success or an
 
 ### Mount a loaded/created file system:
 
-    // This can be used to check that the cipher is the one you expect
+    // This can be used to check that the cipher is the one you expect.
+    // *output is initialized to a string containing the cipher name.
+    // Ownership of this string is kept inside the library. It is valid as long as your cryfs_load_context is valid.
     cryfs_status cryfs_mount_get_ciphername(cryfs_mount_handle *handle, const char **output);
     ... (add more functions returning information about the file system)
 
