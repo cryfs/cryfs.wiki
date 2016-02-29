@@ -45,12 +45,13 @@ All functions return an instance of cryfs_status, which represents success or an
     ... (add more functions returning information about the file system)
 
     // Set mount options
+    cryfs_status cryfs_mount_set_mountdir(cryfs_mount_handle *handle, const char *mountdir, size_t mountdir_length);
     cryfs_status cryfs_mount_set_logfile(cryfs_mount_handle *handle, const char *logfile, size_t logfile_length);
     cryfs_status cryfs_mount_set_unmount_idle(cryfs_mount_handle *handle, uint32_t unmount_idle_sec);
     ... (to be extended in future versions)
 
     // Mount it
-    cryfs_status cryfs_mount(cryfs_mount_handle *handle, const char *mountdir, size_t mountdir_length);
+    cryfs_status cryfs_mount(cryfs_mount_handle *handle);
 
 ### Unmounting:
 
