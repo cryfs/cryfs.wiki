@@ -72,7 +72,7 @@ All functions return an instance of cryfs_status, which represents success or an
     cryfs_mount_handle *handle;
     status = cryfs_load(ctx, &handle);
     if (status != cryfs_success) {...}
-    status = cryfs_mount_set_unmount_idle(handle, 30);
+    status = cryfs_mount_set_mountdir(handle, mountdir, strlen(mountdir));
     if (status != cryfs_success) {...}
     status = cryfs_mount(handle);
     if (status != cryfs_success) {...}
@@ -96,7 +96,7 @@ All functions return an instance of cryfs_status, which represents success or an
     cryfs_mount_handle *handle;
     status = cryfs_create(ctx, &handle);
     if (status != cryfs_success) {...}
-    status = cryfs_mount_set_unmount_idle(handle, 30);
+    status = cryfs_mount_set_mountdir(handle, mountdir, strlen(mountdir));
     if (status != cryfs_success) {...}
     status = cryfs_mount(handle);
     if (status != cryfs_success) {...}
