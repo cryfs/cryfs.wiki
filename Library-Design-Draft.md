@@ -102,11 +102,3 @@ All functions return an instance of cryfs_status, which represents success or an
     if (status != cryfs_success) {...}
 
     cryfs_load_free(ctx);
-
-**Note:**
-
-This is quite a lot of error checking, which in many places seems unnecessary, since we're only setting values on the context struct to be used later in a call to cryfs_load or cryfs_create. Should we keep it this way? Can we avoid that? Can we say simple setter-functions (like cryfs_load_set_password) that just set some state on the context to be used later (in cryfs_load(context)) can't fail and don't return cryfs_status?
-
-If a user sets a wrong password, we can't fail immediately anyhow (we'll only notice later, when they use the context with the invalid password in a call to cryfs_load(context)). However, when they call cryfs_create_set_cipher(ctx, "invalid-cipher"), we could theoretically fail immediately and not wait until they call cryfs_load with it, and failing earlier is probably better.
-
-On the other hand, if we see the cryfs_context just as a workaround for having a struct, then it wouldn't make sense to fail when users write invalid values to the struct, but it would make sense to fail once they use an invalid struct to load a file system. What do you think?
